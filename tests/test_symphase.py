@@ -145,9 +145,13 @@ def test_incar_saxis_rotation():
     assert r["magnetic"]["bns_number"] == "58.398"            # Néel vector rotated to x
 
 
-def test_moo2_monoclinic_odd_y_rule():
-    r = analyze_tensors(f"{EX}/vasp/MoO2_monoclinic", tensors="charge,spin,orbital")
-    assert r["magnetic"]["bns_number"] == "14.76" and r["magnetic"]["magnetic_point_group"] == "2/m1'"
+def test_low_symmetry_2m_odd_y_rule(tmp_path):
+    # generic toy P2/m cell (unique axis b || y), not a real material
+    (tmp_path / "POSCAR").write_text("toy P2/m\n1.0\n5.0 0 0\n0 6.0 0\n-1.5 0 4.5\nPt Al\n1 2\nDirect\n"
+                                     "0 0 0\n0.31 0 0.22\n0.69 0 0.78\n")
+    (tmp_path / "INCAR").write_text("LSORBIT = .TRUE.\nMAGMOM = 9*0\n")
+    r = analyze_tensors(str(tmp_path), tensors="charge,spin,orbital")
+    assert r["magnetic"]["bns_number"] == "10.43" and r["magnetic"]["magnetic_point_group"] == "2/m1'"
     assert r["tensors"]["charge"]["n_even"] == 4 and r["tensors"]["charge"]["even"]["σ_xz"] != "0"
     for kind in ("spin", "orbital"):
         t = r["tensors"][kind]

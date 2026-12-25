@@ -123,11 +123,11 @@
   },
   {
    "type": "text",
-   "question": "Hands-on: what is the magnetic point group of monoclinic MoO2 (examples/vasp/MoO2_monoclinic)?",
+   "question": "Hands-on: what is the magnetic point group of the kagome antiferromagnet Mn3Sn with all-in order (examples/vasp/Mn3Sn_allin)?",
    "hint": "res['magnetic']['magnetic_point_group']",
-   "explanation": "MoO2 is non-magnetic: grey group P2_1/c1' (BNS 14.76), magnetic point group 2/m1'.",
+   "explanation": "Magnetic space group P6_3/m'm'c' (BNS 194.271), magnetic point group 6/m'm'm'. It contains no Hall vector, so the anomalous Hall effect is forbidden for this order.",
    "id": 10,
-   "key": "XSI5MTAydVwxbS8yIiAsIicxbS8yIls="
+   "key": "XSI5MTAydVxtOTEwMnVcbTkxMDJ1XG0vNiIgLCInbSdtJ20vNiJb"
   },
   {
    "type": "text",
@@ -206,24 +206,24 @@
   },
   {
    "type": "num",
-   "question": "Hands-on: how many independent T-even spin Hall components does monoclinic MoO2 have?",
+   "question": "Hands-on: how many independent T-even spin Hall components does RuO2 with Néel ∥ [100] have (examples/vasp/RuO2_Neel100_SOC)?",
    "tol": 0.1,
    "hint": "res['tensors']['spin']['n_even']",
-   "explanation": "13 (cubic Pt has 1). The orbital Hall tensor has the same 13 components; without SOC all spin components vanish but the orbital ones survive.",
+   "explanation": "6: all six σ^k_ij with k, i, j mutually perpendicular are independent in mm'm'. With Néel ∥ [001] the 4-fold symmetry leaves 3, and cubic Pt has only 1.",
    "id": 18,
-   "key": "MzE="
+   "key": "Ng=="
   },
   {
    "type": "mc",
-   "question": "MoO2 has point group 2/m with unique axis y. Which spin/orbital conductivity components σ^k_ij can be non-zero?",
+   "question": "Hands-on: what is the form of the T-even spin Hall tensor σ^k_ij of fcc Pt?",
    "options": {
-    "a": "only those with k ⊥ i ⊥ j",
-    "b": "those with an odd number of y indices among (k, i, j)",
-    "c": "those with an even number of y indices",
-    "d": "only σ^y_ij"
+    "a": "all 27 components are non-zero",
+    "b": "σ^k_ij ∝ ε_ijk: only k ⊥ i ⊥ j, all equal up to a sign",
+    "c": "only σ^z_ij is non-zero",
+    "d": "it vanishes because Pt is non-magnetic"
    },
-   "hint": "C2y maps x → −x, z → −z; the tensor is axial (det R = +1 for C2).",
-   "explanation": "Under C2y a component picks (−1)^(n_x+n_z); invariance needs n_x+n_z even, i.e. n_y odd. Inversion adds nothing for an axial rank-3 tensor. Examples: σ^y_xx, σ^y_yy, σ^x_xy (unconventional) and σ^z_xy (conventional).",
+   "hint": "Print pt['tensors']['spin']['even'].",
+   "explanation": "Cubic symmetry m-3m1' leaves one independent component: σ^z_xy = σ^x_yz = σ^y_zx = −σ^z_yx = −σ^x_zy = −σ^y_xz. The spin Hall effect is T-even, so it needs no magnetism.",
    "id": 19,
    "key": "ImIi"
   },

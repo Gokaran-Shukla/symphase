@@ -20,7 +20,7 @@ phase stability for VASP calculations — elements in, everything out, on all yo
 | `symphase magnons` | POSCAR + INCAR/OUTCAR moments (collinear or non-collinear), exchange J per symmetry class or bond file (J, DMI, tensors) | magnons of **collinear and non-collinear FM/AFM** (LSWT in local frames), **incommensurate single-Q spirals without supercells** (rotating frame, optimal q), a **supercell workflow** for multi-Q (skyrmion crystals), conical and anisotropy-distorted states (Luttinger–Tisza, auto size, multi-seed relaxation, topological charge, magnetic field) **magnon–phonon coupling** (magnon polarons; springs or phonopy force constants, exchange striction / magnetoelastic tensors) **two-magnon striction + damping** (thermal magnon/phonon linewidths, Gilbert and lattice damping) **magnon–magnon interactions + self-energies** (four-magnon Hartree–Fock, 1/S or self-consistent; complex Σ(ω), spectral functions beyond the golden rule) **non-linear spin waves** (cubic terms of non-collinear magnets — complete 1/S spectrum, spontaneous magnon decay — and second-order four-magnon damping) and **self-consistent magnon decay** (iΓ approximation, no threshold singularities): chirality / magnon-spin vectors, Δω(q) maps, d/g/i-wave check, classical relaxation, non-reciprocity |
 | `symphase run` | **just the elements**, e.g. `Ti Ni Sn` | all phases from OQMD (no key) or Materials Project, hull, figures, POSCARs, VASP inputs + **Ibex job array**, HTML report |
 
-📊 **Presentation:** [`docs/SymPhase_presentation.pdf`](docs/SymPhase_presentation.pdf) (52 slides, Beamer source included)
+📊 **Presentation:** [`docs/SymPhase_presentation.pdf`](docs/SymPhase_presentation.pdf) (51 slides, Beamer source included)
 📓 **Tutorials & quizzes:** [`notebooks/`](notebooks) — 17 tutorials, 12 quizzes × 20 self-checking questions
 🧭 **Supercell guide:** [`docs/SUPERCELL_WORKFLOW.md`](docs/SUPERCELL_WORKFLOW.md) — every step from exchange constants to DFT checks for multi-Q / conical / distorted states
 
@@ -339,12 +339,6 @@ With the optional `findspingroup` package (X. Chen *et al.*, PRX 14, 031038 (202
 RuO₂ `136.65.1.1.L`, MnTe `194.164.1.1.L`, Mn₃Sn `194.6.1.1.P`, 120° triangular `191.187.3.1.P`, skyrmion crystal
 `191.6.1.2` — all with matching magnetic space groups.
 
-### Low-symmetry example: monoclinic MoO₂
-`examples/vasp/MoO2_monoclinic` (P2₁/c, POSCAR + INCAR, unique axis b ∥ y): grey group P2₁/c1′, MPG 2/m1′;
-σ<sub>ij</sub> has 4 independent components (incl. σ<sub>xz</sub>); spin and orbital Hall tensors have **13**
-independent components each — exactly those with an odd number of y indices — including unconventional channels
-(flow x, E ∥ y → S<sub>z</sub> and S<sub>x</sub>). Without SOC all spin components vanish, the orbital ones survive.
-
 Conventions: J<sub>i</sub> = σ<sub>ij</sub>E<sub>j</sub>, J<sup>S<sub>k</sub></sup><sub>i</sub> = σ<sup>k</sup><sub>ij</sub>E<sub>j</sub> (i flow, j field, k polarisation).
 For g′ = gT the T-odd part picks a factor −1 (Seemann *et al.*, PRB 92, 155138 (2015)); Onsager is imposed on σ<sub>ij</sub>.
 Moments are treated as axial vectors coupled to the lattice (relativistic analysis; without SOC the true symmetry is a larger spin group).
@@ -385,7 +379,7 @@ Results are identical to serial (tested). Job scripts: [`jobs/ibex_symphase.slur
 
 | notebook | content |
 |---|---|
-| `01_tutorial_symmetry_tensors.ipynb` | Pt, Fe, altermagnetic RuO₂, **monoclinic MoO₂**, Néel-vector rotation, operations, **spin groups** (RuO₂, MnTe, Cr, Mn₂Au) |
+| `01_tutorial_symmetry_tensors.ipynb` | Pt, Fe, altermagnetic RuO₂, Néel-vector rotation, operations, **spin groups** (RuO₂, MnTe, Cr, Mn₂Au) |
 | `02_tutorial_convex_hull.ipynb` | 2-, 3-, 4-, 5-element hulls, slices, screening, parallel benchmark |
 | `03_tutorial_automatic_workflow.ipynb` | `symphase run`, OQMD/MP, VASP + Ibex round trip |
 | `06_tutorial_spin_space_groups_magnons.ipynb` | SSG numbers, exchange-bond classes, LSWT magnon chirality splitting (RuO₂) |
@@ -412,7 +406,7 @@ Results are identical to serial (tested). Job scripts: [`jobs/ibex_symphase.slur
 | `27_quiz_self_consistent_decay.ipynb` | **20 questions**: self-consistent magnon decay |
 | `28_tutorial_mxenes_2d.ipynb` | MXene builder (interactive questions), CHGNet relaxation, termination sites, hulls and phase diagrams of Cr₂CF₂ / Ni₂NF₂ / Mo₂C, bulk validation, termination phase diagram, 2D tools |
 | `29_quiz_mxenes_2d.ipynb` | **20 questions**: MXenes and 2D materials |
-| `04_quiz_symmetry_tensors.ipynb` | **20 questions** (conceptual + hands-on, incl. MoO₂) |
+| `04_quiz_symmetry_tensors.ipynb` | **20 questions** (conceptual + hands-on) |
 | `05_quiz_convex_hull.ipynb` | **20 questions** (conceptual + hands-on) |
 
 ```python
