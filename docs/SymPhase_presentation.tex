@@ -131,7 +131,7 @@
   \item \textbf{SymPhase at a glance} — three commands
   \item \textbf{Magnetic symmetry} — MSG, spin groups, SSG numbers, magnons
   \item \textbf{Response tensors} — charge, spin, orbital conductivity
-  \item \textbf{Examples} — Pt, Fe, RuO$_2$, monoclinic MoO$_2$
+  \item \textbf{Examples} — Pt, Fe, altermagnetic RuO$_2$
 \end{enumerate}
 \column{0.48\textwidth}
 \begin{enumerate}\setcounter{enumi}{4}\setlength\itemsep{0.7em}
@@ -362,7 +362,7 @@ $\sig^{\rm odd}_{ij}=\epsilon_{ijk}h_k$ (Hall vector).
 \end{frame}
 
 % =============================================================================
-\sectionslide{4 \; Examples}{non-magnetic, ferromagnetic, altermagnetic, low symmetry}
+\sectionslide{4 \; Examples}{non-magnetic, ferromagnetic, altermagnetic}
 
 \begin{frame}{fcc Pt (grey group $Fm\bar3m1'$) and bcc Fe ($\mathbf m\parallel z$, $I4/mm'm'$)}
 \begin{columns}[T]
@@ -414,50 +414,6 @@ rotates collinear moments: one VASP run, all orientations.
 \begin{tcolorbox}[hl]
 SymPhase flags \emph{compensated, no $\Pop\Top$, no $\Top\tau$} $\Rightarrow$ altermagnet-like.
 \end{tcolorbox}
-\end{columns}
-\end{frame}
-
-\begin{frame}{Low symmetry: monoclinic MoO$_2$ ($P2_1/c$, MPG $2/m1'$)}
-\begin{columns}[T]
-\column{0.40\textwidth}
-{\small Non-magnetic distorted rutile, unique axis $b\parallel y$; POSCAR + INCAR only.}\\[0.5em]
-\textbf{Charge} (4 independent):
-\[
-\sig=\begin{pmatrix}\sig_{xx}&0&\sig_{xz}\\0&\sig_{yy}&0\\\sig_{xz}&0&\sig_{zz}\end{pmatrix}
-\]
-\begin{tcolorbox}[sp]
-$\textcolor{opc}{C_{2y}}:\ x\to-x,\ z\to-z$ (axial tensor)\\[0.2em]
-$\sig^{k}_{ij}\neq0 \iff$ \textbf{odd number of $y$}\\
-$\Rightarrow$ \textbf{13} independent $\sig^{k}_{ij}$ for $\Sv$ and $\Lv$
-\end{tcolorbox}
-\column{0.57\textwidth}
-\textbf{Spin Hall tensor} ($\Top$-even), $\Jc^{\,\Sv_k}_i=\sig^{k}_{ij}\Ef_j$:
-{\footnotesize
-\[
-\sig^{\,x}=\begin{pmatrix}0&\sig^{x}_{xy}&0\\ \sig^{x}_{yx}&0&\sig^{x}_{yz}\\0&\sig^{x}_{zy}&0\end{pmatrix}\!,\quad
-\sig^{\,y}=\begin{pmatrix}\sig^{y}_{xx}&0&\sig^{y}_{xz}\\0&\sig^{y}_{yy}&0\\ \sig^{y}_{zx}&0&\sig^{y}_{zz}\end{pmatrix}
-\]
-\vspace{-0.4em}
-\[
-\sig^{\,z}=\begin{pmatrix}0&\sig^{z}_{xy}&0\\ \sig^{z}_{yx}&0&\sig^{z}_{yz}\\0&\sig^{z}_{zy}&0\end{pmatrix}
-\]}
-\vspace{-0.6em}
-\begin{columns}[T]
-\column{0.48\linewidth}
-{\small\renewcommand{\arraystretch}{1.05}
-\begin{tabular}{@{}lll@{}}
-\toprule
-flow & field & allowed $\Sv$ \\ \midrule
-$x$ & $\Ef\parallel y$ & $\Sv_z$, \textcolor{accent}{$\Sv_x$} \\
-$z$ & $\Ef\parallel y$ & $\Sv_x$, \textcolor{accent}{$\Sv_z$} \\
-$z$ & $\Ef\parallel x$ & $\Sv_y$ \\ \bottomrule
-\end{tabular}\\[0.1em]
-{\scriptsize\textcolor{accent}{orange} = unconventional}}
-\column{0.5\linewidth}
-\begin{tcolorbox}[hl,halign=flush left]
-\textbf{No SOC:} all $\sig^{k}_{ij}(\Sv)\to0$;\\ the 13 $\sig^{k}_{ij}(\Lv)$ survive.
-\end{tcolorbox}
-\end{columns}
 \end{columns}
 \end{frame}
 
@@ -1040,7 +996,7 @@ sbatch jobs/ibex_symphase_mpi.slurm
 {\scriptsize\renewcommand{\arraystretch}{0.74}\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{6.0cm}@{}}
 \toprule
 notebook & content\\ \midrule
-01 & symmetry \& tensors: Pt, Fe, RuO$_2$, MoO$_2$, spin groups \\
+01 & symmetry \& tensors: Pt, Fe, RuO$_2$, spin groups \\
 02 & hull: 2--5 elements, slices, screening, benchmark\\
 03 & elements-only pipeline, Ibex workflow\\
 06 & SSG numbers, magnon chirality (RuO$_2$)\\
@@ -1085,7 +1041,6 @@ hull: process / MPI & identical to serial & \textcolor{spinc}{\checkmark} \\
 Ibex script & file orders consistent, array dry run & \textcolor{spinc}{\checkmark} \\
 spin groups (RuO$_2$, MnTe, Cr, Mn$_2$Au) & d-wave, g-wave, AFM, PT-AFM & \textcolor{spinc}{\checkmark} \\
 INCAR \texttt{SAXIS} rotation & Néel $\to x$: $Pnn'm'$ & \textcolor{spinc}{\checkmark} \\
-MoO$_2$ ($P2_1/c$) & $2/m1'$, 13 SHE/OHE comps (odd-$y$ rule) & \textcolor{spinc}{\checkmark} \\
 SSG numbers (5 examples) & BNS of C$_{2\perp}\!\to\!\Top$ group, \texttt{spinspg} & \textcolor{spinc}{\checkmark} \\
 magnons: FM, AFM chain, RuO$_2$ & analytic $\omega(\mathbf q)$; d-wave $\Delta\omega$ & \textcolor{spinc}{\checkmark} \\
 finite-$T$ hull & $T^*=251$ K (analytic), Debye limits & \textcolor{spinc}{\checkmark} \\
