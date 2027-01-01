@@ -1,4 +1,4 @@
-"""Regenerate the figures used in docs/SymPhase_presentation.tex (toy example data)."""
+"""Regenerate the figures used in the SymPhase presentation (toy example data)."""
 import os, warnings
 import matplotlib; matplotlib.use("Agg")
 import matplotlib.pyplot as plt

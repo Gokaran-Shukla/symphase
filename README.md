@@ -5,8 +5,6 @@
 
 # SymPhase
 
-📘 **Complete manual (PDF):** [docs/symphase_manual.pdf](docs/symphase_manual.pdf) — documentation, tutorials and quizzes in one file.
-
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24220936.svg)](https://doi.org/10.5281/zenodo.24220936)
 
 **Magnetic symmetry, symmetry-allowed charge / spin / orbital conductivity tensors and convex-hull
@@ -20,7 +18,6 @@ phase stability for VASP calculations — elements in, everything out, on all yo
 | `symphase magnons` | POSCAR + INCAR/OUTCAR moments (collinear or non-collinear), exchange J per symmetry class or bond file (J, DMI, tensors) | magnons of **collinear and non-collinear FM/AFM** (LSWT in local frames), **incommensurate single-Q spirals without supercells** (rotating frame, optimal q), a **supercell workflow** for multi-Q (skyrmion crystals), conical and anisotropy-distorted states (Luttinger–Tisza, auto size, multi-seed relaxation, topological charge, magnetic field) **magnon–phonon coupling** (magnon polarons; springs or phonopy force constants, exchange striction / magnetoelastic tensors) **two-magnon striction + damping** (thermal magnon/phonon linewidths, Gilbert and lattice damping) **magnon–magnon interactions + self-energies** (four-magnon Hartree–Fock, 1/S or self-consistent; complex Σ(ω), spectral functions beyond the golden rule) **non-linear spin waves** (cubic terms of non-collinear magnets — complete 1/S spectrum, spontaneous magnon decay — and second-order four-magnon damping) and **self-consistent magnon decay** (iΓ approximation, no threshold singularities): chirality / magnon-spin vectors, Δω(q) maps, d/g/i-wave check, classical relaxation, non-reciprocity |
 | `symphase run` | **just the elements**, e.g. `Ti Ni Sn` | all phases from OQMD (no key) or Materials Project, hull, figures, POSCARs, VASP inputs + **Ibex job array**, HTML report |
 
-📊 **Presentation:** [`docs/SymPhase_presentation.pdf`](docs/SymPhase_presentation.pdf) (51 slides, Beamer source included)
 📓 **Tutorials & quizzes:** [`notebooks/`](notebooks) — 17 tutorials, 12 quizzes × 20 self-checking questions
 🧭 **Supercell guide:** [`docs/SUPERCELL_WORKFLOW.md`](docs/SUPERCELL_WORKFLOW.md) — every step from exchange constants to DFT checks for multi-Q / conical / distorted states
 
@@ -275,7 +272,6 @@ symphase mxene --M Mo --X C --T none --hull       # bare Mo2C
 **Energies.** The default is the universal potential CHGNet (`pip install "symphase[mxene]"` or `pip install chgnet`). It runs offline and reproduces the Materials Project PBE/PBE+U energy scale.
 Bulk formation energies vs experiment: CrF₂ −2.75 (−2.69), CrF₃ −2.93 (−3.00), NiF₂ −2.21 (−2.25), Cr₃C₂ −0.16 (−0.18), β-Mo₂C −0.18 (−0.16) eV/atom.
 MoC is underbound and Ni₃N slightly overbound. It is screening quality: replace the energies with your VASP results (`--energies`).
-A full worked report on the three examples (method, validation, point-by-point interpretation, how to apply it to other materials) is in `docs/MXene_report.pdf`.
 
 | 2D (examples/mxene) | a (Å) | site | E<sub>form</sub> (eV/atom) | E<sub>hull</sub> (meV/atom) | decomposition | Δμ<sub>F</sub>* (eV) |
 |---|---|---|---|---|---|---|
@@ -418,7 +414,7 @@ q = Quiz("hull"); q.answer(10, 42.5); q.hint(11); q.score(); q.widget(3)
 ```
 symphase/        package: tensors.py, spingroup.py, magnons.py, thermo.py, hull.py, hull_plots.py, auto.py, parallel.py, quiz.py, cli.py, data/
 examples/vasp/   VASP test cases (Pt, Fe, RuO2 ×2, Mn3Sn)      examples/hull/  TOY energy data sets
-notebooks/       tutorials + quizzes (+ build_notebooks.py)    docs/           presentation (PDF + .tex)
+notebooks/       tutorials + quizzes (+ build_notebooks.py)    docs/           figures, workflow notes
 jobs/            Ibex SLURM scripts, example input              tests/          pytest suite (+ OQMD mock)
 ```
 
